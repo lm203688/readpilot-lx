@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font: 13px/1.5 system-ui, "Segoe UI", Arial, sans-serif; margin: 0; padding: 10px; width: 280px; background: #fff; color: #111827; }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    .row { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+    button { flex: 1; padding: 7px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; cursor: pointer; }
+    button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .muted { color: #6b7280; font-size: 11px; }
+    .chip { display: inline-block; background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 1px 8px; font-size: 11px; margin: 1px 2px; }
+    #words { max-height: 120px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>ReadPilot <span class="muted" id="plan">\u2014 Free</span></h1>
+  <p class="muted" id="daily"></p>
+  <div class="row">
+    <button class="primary" id="btn-summary">Summarize page</button>
+    <button id="btn-translate">Translate selection</button>
+  </div>
+  <div class="row">
+    <button id="btn-ask">Ask</button>
+    <button id="btn-open">Open panel</button>
+  </div>
+  <div class="row">
+    <button id="btn-options">Settings</button>
+    <button id="btn-export" disabled>Export words</button>
+  </div>
+  <div class="row"><button id="btn-upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($12.99) \u2014 coming soon</button></div>
+  <div class="muted" id="words-title">Word book</div>
+  <div id="words" class="muted"><span class="muted">Empty.</span></div>
+  <p class="muted">AI requests go directly to the provider you configure. We are not in the middle; your key stays on your device.</p>
+  <script src="popup.js"></script>
+</body>
+</html>
