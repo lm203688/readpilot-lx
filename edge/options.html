@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ReadPilot Settings</title>
+  <style>
+    body { font: 14px/1.6 system-ui, "Segoe UI", Arial, sans-serif; margin: 0; padding: 24px; background: #f9fafb; color: #111827; max-width: 560px; }
+    h1 { font-size: 18px; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px; margin: 12px 0; }
+    label { display: block; font-weight: 600; margin: 8px 0 4px; }
+    input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; }
+    button { padding: 8px 16px; border: 1px solid #2563eb; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    .muted { color: #6b7280; font-size: 12px; }
+    .ok { color: #15803d; }
+    .err { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <h1>ReadPilot Settings</h1>
+  <div class="card">
+    <label>Gemini API key (bring your own key)</label>
+    <input id="key" type="password" placeholder="AIza..." autocomplete="off" />
+    <p class="muted">Stored only in this browser's local extension storage. It is never uploaded to us and is sent only to Google Gemini for the AI calls you make.</p>
+    <div class="row" style="margin-top:10px"><button id="save">Save</button> <button id="test" style="background:#fff;color:#2563eb;border:1px solid #2563eb">Test key</button></div>
+    <p id="status" class="muted"></p>
+  </div>
+  <div class="card">
+    <h2 style="font-size:15px;margin:0 0 6px">Privacy</h2>
+    <p class="muted">ReadPilot is local-first: the page text you choose is sent directly from your browser to the provider you configure. We are not in the middle, we do not proxy, resell or store your AI requests, and your key never leaves your device. No account, no telemetry, no ads.</p>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
