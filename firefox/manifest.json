@@ -37,9 +37,7 @@
     "clipboardWrite",
     "downloads"
   ],
-  "host_permissions": [
-    "https://generativelanguage.googleapis.com/*"
-  ],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*", "https://snapmark-license.463102527.workers.dev/*"],
   "options_ui": {
     "page": "options.html",
     "open_in_tab": false
