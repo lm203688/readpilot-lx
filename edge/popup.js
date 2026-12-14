@@ -54,6 +54,6 @@ document.getElementById('btn-ask').addEventListener('click', async () => { await
 document.getElementById('btn-open').addEventListener('click', async () => { await openPanel(); window.close(); });
 document.getElementById('btn-options').addEventListener('click', () => api.runtime.openOptionsPage());
 document.getElementById('btn-export').addEventListener('click', async () => { await api.runtime.sendMessage({ type: 'exportWords' }); });
-document.getElementById('btn-upgrade').addEventListener('click', () => {});
+document.getElementById('btn-upgrade').addEventListener('click', () => api.runtime.sendMessage({ type: 'openCheckout' }));
 
 refresh();
