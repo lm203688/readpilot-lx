@@ -29,3 +29,25 @@ document.getElementById('test').addEventListener('click', async () => {
   }
 });
 load();
+
+// ---- Pro license: one-time purchase + shared license Worker ----
+const buyBtn = document.getElementById('buy');
+const activateBtn = document.getElementById('activate');
+const licenseInput = document.getElementById('license');
+const licenseStatus = document.getElementById('license-status');
+
+buyBtn.addEventListener('click', () => api.runtime.sendMessage({ type: 'openCheckout' }));
+activateBtn.addEventListener('click', async () => {
+  const key = (licenseInput.value || '').trim();
+  licenseStatus.textContent = 'Checking…';
+  const r = await api.runtime.sendMessage({ type: 'activateLicense', license: key });
+  licenseStatus.textContent = r && r.ok
+    ? ('\u2705 Pro is active. Plan: ' + (r.plan || 'lifetime'))
+    : ('\u274C ' + ((r && r.error) || 'Activation failed.'));
+});
+api.runtime.sendMessage({ type: 'getPro' }).then((p) => {
+  if (p && p.isPro) {
+    licenseStatus.textContent = '\u2705 Pro is active.';
+    activateBtn.disabled = true;
+  }
+});
