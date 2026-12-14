@@ -3,16 +3,18 @@
 // 无代理、无转售、无账号、无广告。兼容 Edge(Chromium) 与 Firefox：优先 browser.*，回退 chrome.*。
 const api = (typeof browser !== 'undefined') ? browser : chrome;
 
+const VERIFY_ENDPOINT = 'https://snapmark-license.463102527.workers.dev/verify';
+const BUYOUT_LINK = 'https://snapmark-t3-checkout.pages.dev/?priceId=pri_01m9s32fv3p9dby0533aw4qd02';
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
 const FREE_DAILY = 3;
 
 // —— key（仅本地 storage.local，不上传）——
 async function getKey() { const d = await api.storage.local.get('rp_apiKey'); return (d && d.rp_apiKey) || ''; }
 
-// —— Pro 状态（priceId 未建，coming soon；接线后按 W61 模式补）——
+// —— Pro 状态（license 本地持久化 + 共享 Worker /verify）——
 async function getPro() {
-  const d = await api.storage.local.get('rp_pro_until');
-  return { isPro: false, until: (d && d.rp_pro_until) || null };
+  const d = await api.storage.local.get(['rp_pro', 'rp_pro_key']);
+  return { isPro: Boolean(d && d.rp_pro), key: (d && d.rp_pro_key) || null };
 }
 
 // —— Free 每日 3 次（本地计数，非严格）——
@@ -102,13 +104,35 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         if (!pro.isPro) {
           const c = await dailyCount();
           if (c.count >= FREE_DAILY) {
-            sendResponse({ ok: false, error: 'Free daily limit reached (' + FREE_DAILY + ' per day). Pro removes the limit \u2014 coming soon.' });
+            sendResponse({ ok: false, error: 'Free daily limit reached (' + FREE_DAILY + ' per day). Pro removes the limit.' });
             return;
           }
         }
         const r = await ai(msg.prompt || 'Answer clearly and briefly.', msg.text || '');
         if (r.ok) await bumpDaily();
         sendResponse(r);
+      } else if (msg.type === 'openCheckout') {
+        sendResponse({ ok: true, url: BUYOUT_LINK });
+        api.tabs.create({ url: BUYOUT_LINK }).catch(() => {});
+      } else if (msg.type === 'activateLicense') {
+        const license = String((msg && msg.license) || '').trim();
+        if (!license) { sendResponse({ ok: false, error: 'Enter your license key.' }); return; }
+        try {
+          const res = await fetch(VERIFY_ENDPOINT, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ license: license })
+          });
+          const data = await res.json();
+          if (data && data.valid) {
+            await api.storage.local.set({ rp_pro: true, rp_pro_key: license });
+            sendResponse({ ok: true, plan: data.plan || null });
+          } else {
+            sendResponse({ ok: false, error: (data && data.error) || 'Invalid or expired license.' });
+          }
+        } catch (e) {
+          sendResponse({ ok: false, error: 'Could not reach the license service: ' + ((e && e.message) || e) });
+        }
       } else if (msg.type === 'getPro') {
         sendResponse(await getPro());
       } else if (msg.type === 'getDaily') {
