@@ -9,4 +9,4 @@
 5. 右键选中文字 → 菜单「ReadPilot: summarize selection」→ 面板出结果。
 6. 连用 4 次 AI → 第 4 次报「Free daily limit reached」。
 7. options 页：填无效 key → Test 报「Key rejected」；清空 key → 保存 → AI 报「No API key」。
-8. 升级按钮显示「Upgrade to Pro ($12.99) — coming soon」且 disabled（priceId 未建）。
+8. 升级按钮显示「Upgrade to Pro ($12.99)」，点击后打开共享结账页（snapmark-t3-checkout.pages.dev，含 priceId pri_01m9s32fv3p9dby0533aw4qd02）；结账后到 options 页粘贴 license key → Activate → 显示「Pro is active」，Free 每日限制解除。
