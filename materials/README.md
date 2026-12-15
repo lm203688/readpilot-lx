@@ -3,7 +3,7 @@
 ReadPilot is a browser extension (Edge + Firefox) that helps you read: summarize a page, translate a selection, ask questions about the page, and keep a local word book. It uses a bring-your-own-key model — you configure your own Google Gemini key, and AI calls go directly from your browser to that provider.
 
 - **Free**: up to 3 AI calls per day.
-- **Pro** ($12.99, one-time buyout): unlimited AI, unlimited word book, exports. *Pro checkout is not yet wired; the button is shown as coming soon until the Paddle product is created.*
+- **Pro** ($12.99, one-time buyout): unlimited AI, unlimited word book, exports. *Pro is a one-time Paddle purchase; the upgrade button opens the shared checkout and you activate the license key you receive.*
 
 ## Features
 - Page summary in a floating in-page panel.
