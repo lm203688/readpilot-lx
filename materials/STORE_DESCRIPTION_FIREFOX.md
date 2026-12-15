@@ -10,7 +10,7 @@ ReadPilot helps you read any page: summarize it, translate a passage, ask questi
 
 ## Free vs Pro
 - Free: up to 3 AI calls per day.
-- Pro ($12.99 one-time): unlimited AI, unlimited word book, exports. *Pro checkout is configured at release; until then the upgrade button shows coming soon.*
+- Pro ($12.99 one-time): unlimited AI, unlimited word book, exports. *Pro is a one-time Paddle purchase; the upgrade button opens the shared checkout and you activate the license key you receive.*
 
 ## Scope
 v1 is a reading companion: no ad blocking, no model proxy or resale, no Chrome distribution. Local-only + your own key.
